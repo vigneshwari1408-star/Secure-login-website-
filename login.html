@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Login System with XSS Protection</title>
+    <style>
+        body { font-family: Arial; background:#f4f4f4; text-align:center; }
+        .container {
+            width: 300px;
+            margin: 100px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input { width: 90%; padding: 8px; margin: 5px 0; }
+        button { padding: 8px 15px; cursor:pointer; }
+        #welcome { margin-top: 20px; color: green; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔐 Secure Login</h2>
+
+    <input type="text" id="username" placeholder="Enter username"><br>
+    <input type="password" id="password" placeholder="Enter password"><br>
+    <button onclick="login()">Login</button>
+
+    <div id="welcome"></div>
+</div>
+
+<script>
+// ❌ Simulated user credentials
+const USERNAME = "admin";
+const PASSWORD = "1234";
+
+// Login function with XSS protection
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    // Frontend XSS protection: sanitize <, >, &
+    function sanitize(input) {
+        return input.replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+    }
+
+    let safeUser = sanitize(user);
+
+    if(user === USERNAME && pass === PASSWORD) {
+        document.getElementById("welcome").innerHTML = 
+            `Welcome, <b>${safeUser}</b>! You are logged in. ✅`;
+    } else {
+        alert("Invalid username or password!");
+    }
+}
+</script>
+
+</body>
+</html>
